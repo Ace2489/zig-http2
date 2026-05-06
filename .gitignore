@@ -1,0 +1,6 @@
+.zed
+.zig-cache/**/*
+zig-out
+nohup.out
+main.c
+notes.md
