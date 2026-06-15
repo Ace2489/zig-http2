@@ -4,3 +4,8 @@ zig-out
 nohup.out
 main.c
 notes.md
+.idea
+h2
+main
+test.zig
+test

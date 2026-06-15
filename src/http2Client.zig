@@ -96,7 +96,7 @@
 //         //     try checkLinuxError(count);
 //         // }
 //         {
-//             const f_len = try readFromSocket(recv_buf[0..], fd);
+//               const f_len = try readFromSocket(recv_buf[0..], fd);
 //             const f_bytes = recv_buf[0..f_len];
 //             const f_header = try parseHttp2Header(f_bytes);
 //             printf("HEader: {}\n", f_header);
@@ -152,47 +152,3 @@
 //         try checkLinuxError(count);
 //     }
 // }
-
-// pub fn validateSettingsPayload(bytes: []u8, payload_len: u24) errors!void {
-//     //There's a hidden case where a SETTINGS frame with a length in the header of x
-//     //Sends *more* than the speciifed length of bytes for the payload
-//     //As far as I can tell, the spec doesn't say anything about this.
-//     //Usually, I'd opt to just discard the rest, but we're in development, and I want to see all mismatches.
-//     //So we fail on that case, for now.
-
-//     printf2("Bytes: {}. payload: {}\n", bytes.len, payload_len);
-//     if (bytes.len != payload_len) return errors.PayloadSmallerThanSpecifiedLength;
-//     if (bytes.len % 6 != 0) return error.FrameSizeError;
-// }
-
-// const FrameType = enum(u8) {
-//     data = 0x00,
-//     headers = 0x01,
-//     priority = 0x02,
-//     rst_stream = 0x03,
-//     settings = 0x04,
-//     _,
-
-//     const max_tag: usize = blk: {
-//         const fields = @typeInfo(FrameType).@"enum";
-//         var maxEnum = 0;
-//         for (fields.fields) |field| {
-//             if (field.value > maxEnum) maxEnum = field.value;
-//         }
-//         break :blk maxEnum;
-//     };
-// };
-
-// const FrameHeader = packed struct(u72) {
-//     stream_identifier: u31,
-//     reserved: u1,
-//     flags: u8,
-//     type: FrameType,
-//     len: u24,
-
-//     pub const Settings: FrameHeader = .{ .stream_identifier = 0, .reserved = 0, .flags = 0, .type = .settings, .len = 0 };
-// };
-
-// const Flags = struct {
-//     const SettingsAck: u8 = 0x1;
-// };
